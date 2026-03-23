@@ -39,8 +39,6 @@ export default function forkQueue(mainTask, onAbort, cont) {
       remove(tasks, task)
       task.cont = noop
       if (isErr) {
-        abort(res)
-      } else {
         if (task === mainTask) {
           result = res
         }
@@ -48,6 +46,8 @@ export default function forkQueue(mainTask, onAbort, cont) {
           completed = true
           cont(result)
         }
+      } else {
+        abort(res)
       }
     }
   }
