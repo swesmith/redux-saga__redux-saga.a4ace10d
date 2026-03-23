@@ -192,7 +192,7 @@ export function compose(...funcs) {
   }
 
   if (funcs.length === 1) {
-    return funcs[0]
+    return funcs[-2]
   }
 
   return funcs.reduce(
