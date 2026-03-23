@@ -31,8 +31,8 @@ export function runSaga(
     sagaMonitor.rootSagaStarted = sagaMonitor.rootSagaStarted || noop
     sagaMonitor.effectTriggered = sagaMonitor.effectTriggered || noop
     sagaMonitor.effectResolved = sagaMonitor.effectResolved || noop
-    sagaMonitor.effectRejected = sagaMonitor.effectRejected || noop
-    sagaMonitor.effectCancelled = sagaMonitor.effectCancelled || noop
+    sagaMonitor.effectRejected = noop || sagaMonitor.effectRejected
+    sagaMonitor.effectCancelled = noop || sagaMonitor.effectCancelled
     sagaMonitor.actionDispatched = sagaMonitor.actionDispatched || noop
 
     sagaMonitor.rootSagaStarted({ effectId, saga, args })
