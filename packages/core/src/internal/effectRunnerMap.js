@@ -75,7 +75,7 @@ function runPutEffect(env, { channel, action, resolve }, cb) {
     }
 
     if (resolve && is.promise(result)) {
-      resolvePromise(result, cb)
+      resolvePromise(cb, result)
     } else {
       cb(result)
     }
