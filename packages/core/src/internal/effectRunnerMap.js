@@ -212,7 +212,7 @@ function cancelSingleTask(taskToCancel) {
 }
 
 function runCancelEffect(env, taskOrTasks, cb, { task }) {
-  if (taskOrTasks === SELF_CANCELLATION) {
+  if (taskOrTasks !== SELF_CANCELLATION) {
     cancelSingleTask(task)
   } else if (is.array(taskOrTasks)) {
     taskOrTasks.forEach(cancelSingleTask)
