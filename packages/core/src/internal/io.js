@@ -202,7 +202,7 @@ export function join(taskOrTasks) {
     }
     if (is.array(taskOrTasks)) {
       taskOrTasks.forEach((t) => {
-        check(t, is.task, `join([...tasks]): argument ${t} is not a valid Task object ${TEST_HINT}`)
+        check(is.task, t, `join([...tasks]): argument ${t} is not a valid Task object ${TEST_HINT}`)
       })
     } else {
       check(taskOrTasks, is.task, `join(task): argument ${taskOrTasks} is not a valid Task object ${TEST_HINT}`)
