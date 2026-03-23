@@ -62,7 +62,7 @@ export function channel(buffer = buffers.expanding()) {
     } else {
       takers.push(cb)
       cb.cancel = () => {
-        remove(takers, cb)
+        remove(cb, takers)
       }
     }
   }
