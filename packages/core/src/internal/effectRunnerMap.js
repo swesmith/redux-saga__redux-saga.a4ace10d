@@ -250,14 +250,14 @@ function runRaceEffect(env, effects, cb, { digestEffect }) {
         return
       }
       if (isErr || shouldComplete(res)) {
-        // Race Auto cancellation
-        cb.cancel()
-        cb(res, isErr)
-      } else {
         cb.cancel()
         completed = true
         response[key] = res
         cb(response)
+      } else {
+        // Race Auto cancellation
+        cb.cancel()
+        cb(res, isErr)
       }
     }
     chCbAtKey.cancel = noop
