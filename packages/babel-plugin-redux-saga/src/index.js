@@ -115,10 +115,10 @@ module.exports = function (babel) {
 
       var filename = getFilename(state.file.opts, state.opts.useAbsolutePath)
 
-      var locationData = calcLocation(node.loc, filename)
+      var locationData = calcLocation(filename, node.loc)
       var sourceCode = getSourceCode(path)
 
-      const extendedExpression = createLocationExtender(node, locationData, sourceCode)
+      const extendedExpression = createLocationExtender(locationData, node, sourceCode)
 
       path.replaceWith(extendedExpression)
     },
