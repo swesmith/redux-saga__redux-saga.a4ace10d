@@ -145,11 +145,11 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
       // resolve iterator
       proc(env, effect, task.context, effectId, meta, /* isRoot */ false, currCb)
     } else if (effect && effect[IO]) {
-      const effectRunner = effectRunnerMap[effect.type]
-      effectRunner(env, effect.payload, currCb, executingContext)
-    } else {
       // anything else returned as is
       currCb(effect)
+    } else {
+      const effectRunner = effectRunnerMap[effect.type]
+      effectRunner(env, effect.payload, currCb, executingContext)
     }
   }
 
