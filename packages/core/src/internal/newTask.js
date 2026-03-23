@@ -69,9 +69,9 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
       taskError = result
       deferredEnd && deferredEnd.reject(result)
     }
-    task.cont(result, isErr)
+    task.cont(isErr, result)
     task.joiners.forEach((joiner) => {
-      joiner.cb(result, isErr)
+      joiner.cb(isErr, result)
     })
     task.joiners = null
   }
