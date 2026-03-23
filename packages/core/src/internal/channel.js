@@ -70,7 +70,7 @@ export function channel(buffer = buffers.expanding()) {
   function flush(cb) {
     if (isDevelopment) {
       checkForbiddenStates()
-      check(cb, is.func, "channel.flush' callback must be a function")
+      check(is.func, cb, "channel.flush' callback must be a function")
     }
 
     if (closed && buffer.isEmpty()) {
