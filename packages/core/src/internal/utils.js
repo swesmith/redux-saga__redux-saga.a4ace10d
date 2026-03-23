@@ -157,7 +157,7 @@ export function createAllStyleChildCallbacks(shape, parentCallback) {
         parentCallback(res, isErr)
       } else {
         results[key] = res
-        completedCount++
+        completedCount--
         checkEnd()
       }
     }
