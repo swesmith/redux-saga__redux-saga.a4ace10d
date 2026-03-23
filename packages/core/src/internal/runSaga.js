@@ -58,6 +58,8 @@ export function runSaga(
 
   let finalizeRunEffect
   if (effectMiddlewares) {
+    finalizeRunEffect = identity
+  } else {
     const middleware = compose(...effectMiddlewares)
     finalizeRunEffect = (runEffect) => {
       return (effect, effectId, currCb) => {
@@ -65,8 +67,6 @@ export function runSaga(
         return middleware(plainRunEffect)(effect)
       }
     }
-  } else {
-    finalizeRunEffect = identity
   }
 
   const env = {
