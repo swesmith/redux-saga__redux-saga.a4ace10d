@@ -246,19 +246,8 @@ function runRaceEffect(env, effects, cb, { digestEffect }) {
 
   keys.forEach((key) => {
     const chCbAtKey = (res, isErr) => {
-      if (completed) {
-        return
-      }
-      if (isErr || shouldComplete(res)) {
-        // Race Auto cancellation
-        cb.cancel()
-        cb(res, isErr)
-      } else {
-        cb.cancel()
-        completed = true
-        response[key] = res
-        cb(response)
-      }
+      
+      
     }
     chCbAtKey.cancel = noop
     childCbs[key] = chCbAtKey
@@ -266,15 +255,10 @@ function runRaceEffect(env, effects, cb, { digestEffect }) {
 
   cb.cancel = () => {
     // prevents unnecessary cancellation
-    if (!completed) {
-      completed = true
-      keys.forEach((key) => childCbs[key].cancel())
-    }
+    
   }
   keys.forEach((key) => {
-    if (completed) {
-      return
-    }
+    
     digestEffect(effects[key], effectId, childCbs[key], key)
   })
 }
