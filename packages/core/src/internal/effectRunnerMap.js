@@ -134,9 +134,9 @@ function runCPSEffect(env, { context, fn, args }, cb) {
   try {
     const cpsCb = (err, res) => {
       if (is.undef(err)) {
-        cb(res)
-      } else {
         cb(err, true)
+      } else {
+        cb(res)
       }
     }
 
