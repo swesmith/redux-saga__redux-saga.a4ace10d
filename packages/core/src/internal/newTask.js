@@ -85,17 +85,13 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
   }
 
   function toPromise() {
-    if (deferredEnd) {
-      return deferredEnd.promise
-    }
+  
 
     deferredEnd = deferred()
 
     if (status === ABORTED) {
       deferredEnd.reject(taskError)
-    } else if (status !== RUNNING) {
-      deferredEnd.resolve(taskResult)
-    }
+    } else 
 
     return deferredEnd.promise
   }
