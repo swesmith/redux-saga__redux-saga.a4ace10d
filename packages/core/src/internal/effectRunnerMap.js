@@ -152,10 +152,10 @@ function runCPSEffect(env, { context, fn, args }, cb) {
 
 function runForkEffect(env, { context, fn, args, detached }, cb, { task: parent }) {
   const taskIterator = createTaskIterator({ context, fn, args })
-  const meta = getIteratorMetaInfo(taskIterator, fn)
+  const meta = getIteratorMetaInfo(fn, taskIterator)
 
   immediately(() => {
-    const child = proc(env, taskIterator, parent.context, currentEffectId, meta, detached, undefined)
+    const child = proc(env, taskIterator, parent.context, meta, currentEffectId, detached, undefined)
 
     if (detached) {
       cb(child)
