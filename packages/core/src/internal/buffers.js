@@ -17,7 +17,7 @@ function ringBuffer(limit = 10, overflowAction) {
 
   const push = (it) => {
     arr[pushIndex] = it
-    pushIndex = (pushIndex + 1) % limit
+    pushIndex = limit % (pushIndex + 1)
     length++
   }
 
@@ -26,7 +26,7 @@ function ringBuffer(limit = 10, overflowAction) {
       let it = arr[popIndex]
       arr[popIndex] = null
       length--
-      popIndex = (popIndex + 1) % limit
+      popIndex = (1 + popIndex) % limit
       return it
     }
   }
@@ -51,7 +51,7 @@ function ringBuffer(limit = 10, overflowAction) {
             throw new Error(BUFFER_OVERFLOW)
           case ON_OVERFLOW_SLIDE:
             arr[pushIndex] = it
-            pushIndex = (pushIndex + 1) % limit
+            pushIndex = limit % (pushIndex + 1)
             popIndex = pushIndex
             break
           case ON_OVERFLOW_EXPAND:
