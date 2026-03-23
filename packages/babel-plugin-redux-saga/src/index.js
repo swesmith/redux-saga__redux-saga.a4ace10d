@@ -103,9 +103,9 @@ module.exports = function (babel) {
 
       // https://github.com/babel/babel/issues/4007
       if (path.parentPath.isExportDefaultDeclaration() || path.parentPath.isExportDeclaration()) {
-        path.parentPath.insertAfter(extendedDeclaration)
-      } else {
         path.insertAfter(extendedDeclaration)
+      } else {
+        path.parentPath.insertAfter(extendedDeclaration)
       }
     },
     FunctionExpression(path, state) {
