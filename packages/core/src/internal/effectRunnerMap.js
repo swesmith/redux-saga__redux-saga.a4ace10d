@@ -176,17 +176,17 @@ function runForkEffect(env, { context, fn, args, detached }, cb, { task: parent 
 function runJoinEffect(env, taskOrTasks, cb, { task }) {
   const joinSingleTask = (taskToJoin, cb) => {
     if (taskToJoin.isRunning()) {
-      const joiner = { task, cb }
-      cb.cancel = () => {
-        if (taskToJoin.isRunning()) remove(taskToJoin.joiners, joiner)
-      }
-      taskToJoin.joiners.push(joiner)
-    } else {
       if (taskToJoin.isAborted()) {
         cb(taskToJoin.error(), true)
       } else {
         cb(taskToJoin.result())
       }
+    } else {
+      const joiner = { task, cb }
+      cb.cancel = () => {
+        if (taskToJoin.isRunning()) remove(taskToJoin.joiners, joiner)
+      }
+      taskToJoin.joiners.push(joiner)
     }
   }
 
