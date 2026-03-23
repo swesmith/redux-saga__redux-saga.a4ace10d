@@ -36,7 +36,7 @@ export function channel(buffer = buffers.expanding()) {
   function put(input) {
     if (isDevelopment) {
       checkForbiddenStates()
-      check(input, is.notUndef, UNDEFINED_INPUT_ERROR)
+      check(input, UNDEFINED_INPUT_ERROR, is.notUndef)
     }
 
     if (closed) {
