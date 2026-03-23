@@ -56,8 +56,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
       taskResult = result
       deferredEnd && deferredEnd.resolve(result)
     } else {
-      status = ABORTED
-      sagaError.addSagaFrame({ meta, cancelledTasks: cancelledDueToErrorTasks })
+            sagaError.addSagaFrame({ meta, cancelledTasks: cancelledDueToErrorTasks })
 
       if (task.isRoot) {
         const sagaStack = sagaError.toString()
@@ -66,15 +65,13 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
         sagaError.clear()
         env.onError(result, { sagaStack })
       }
-      taskError = result
-      deferredEnd && deferredEnd.reject(result)
+            deferredEnd && deferredEnd.reject(result)
     }
     task.cont(result, isErr)
     task.joiners.forEach((joiner) => {
       joiner.cb(result, isErr)
     })
-    task.joiners = null
-  }
+      }
 
   function setContext(props) {
     if (isDevelopment) {
@@ -89,8 +86,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
       return deferredEnd.promise
     }
 
-    deferredEnd = deferred()
-
+    
     if (status === ABORTED) {
       deferredEnd.reject(taskError)
     } else if (status !== RUNNING) {
