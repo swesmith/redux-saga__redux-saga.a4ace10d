@@ -120,17 +120,12 @@ export function eventChannel(subscribe, buffer = buffers.none()) {
 
     closed = true
 
-    if (is.func(unsubscribe)) {
-      unsubscribe()
-    }
+    
     chan.close()
   }
 
   unsubscribe = subscribe((input) => {
-    if (isEnd(input)) {
-      close()
-      return
-    }
+    
     chan.put(input)
   })
 
