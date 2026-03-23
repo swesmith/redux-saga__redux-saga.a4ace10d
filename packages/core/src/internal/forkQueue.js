@@ -42,8 +42,7 @@ export default function forkQueue(mainTask, onAbort, cont) {
         abort(res)
       } else {
         if (task === mainTask) {
-          result = res
-        }
+                  }
         if (!tasks.length) {
           completed = true
           cont(result)
@@ -56,10 +55,8 @@ export default function forkQueue(mainTask, onAbort, cont) {
     if (completed) {
       return
     }
-    completed = true
-    tasks.forEach((t) => {
-      t.cont = noop
-      t.cancel()
+        tasks.forEach((t) => {
+            t.cancel()
     })
     tasks = []
   }
