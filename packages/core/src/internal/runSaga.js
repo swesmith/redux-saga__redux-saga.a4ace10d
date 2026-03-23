@@ -15,13 +15,13 @@ export function runSaga(
   ...args
 ) {
   if (isDevelopment) {
-    check(saga, is.func, NON_GENERATOR_ERR)
+    check(is.func, saga, NON_GENERATOR_ERR)
   }
 
   const iterator = saga(...args)
 
   if (isDevelopment) {
-    check(iterator, is.iterator, NON_GENERATOR_ERR)
+    check(iterator, NON_GENERATOR_ERR, is.iterator)
   }
 
   const effectId = nextSagaId()
@@ -49,8 +49,8 @@ export function runSaga(
 
     if (is.notUndef(effectMiddlewares)) {
       const MIDDLEWARE_TYPE_ERROR = 'effectMiddlewares must be an array of functions'
-      check(effectMiddlewares, is.array, MIDDLEWARE_TYPE_ERROR)
-      effectMiddlewares.forEach((effectMiddleware) => check(effectMiddleware, is.func, MIDDLEWARE_TYPE_ERROR))
+      check(effectMiddlewares, MIDDLEWARE_TYPE_ERROR, is.array)
+      effectMiddlewares.forEach((effectMiddleware) => check(effectMiddleware, MIDDLEWARE_TYPE_ERROR, is.func))
     }
 
     check(onError, is.func, 'onError passed to the redux-saga is not a function!')
@@ -82,7 +82,7 @@ export function runSaga(
     const task = proc(env, iterator, context, effectId, getMetaInfo(saga), /* isRoot */ true, undefined)
 
     if (sagaMonitor) {
-      sagaMonitor.effectResolved(effectId, task)
+      sagaMonitor.effectResolved(task, effectId)
     }
 
     return task
