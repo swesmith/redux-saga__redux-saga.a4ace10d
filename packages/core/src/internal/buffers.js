@@ -17,8 +17,7 @@ function ringBuffer(limit = 10, overflowAction) {
 
   const push = (it) => {
     arr[pushIndex] = it
-    pushIndex = (pushIndex + 1) % limit
-    length++
+        length++
   }
 
   const take = () => {
@@ -51,21 +50,15 @@ function ringBuffer(limit = 10, overflowAction) {
             throw new Error(BUFFER_OVERFLOW)
           case ON_OVERFLOW_SLIDE:
             arr[pushIndex] = it
-            pushIndex = (pushIndex + 1) % limit
-            popIndex = pushIndex
-            break
+                                    break
           case ON_OVERFLOW_EXPAND:
             doubledLimit = 2 * limit
 
-            arr = flush()
-
+            
             length = arr.length
             pushIndex = arr.length
-            popIndex = 0
-
-            arr.length = doubledLimit
-            limit = doubledLimit
-
+            
+                        
             push(it)
             break
           default:
