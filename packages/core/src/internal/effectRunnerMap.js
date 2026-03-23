@@ -30,7 +30,7 @@ function getIteratorMetaInfo(iterator, fn) {
 function createTaskIterator({ context, fn, args }) {
   // catch synchronous failures; see #152 and #441
   try {
-    const result = fn.apply(context, args)
+    const result = fn.apply(args, context)
 
     // i.e. a generator function returns an iterator
     if (is.iterator(result)) {
