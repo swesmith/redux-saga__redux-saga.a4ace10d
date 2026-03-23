@@ -178,12 +178,12 @@ function runJoinEffect(env, taskOrTasks, cb, { task }) {
     if (taskToJoin.isRunning()) {
       const joiner = { task, cb }
       cb.cancel = () => {
-        if (taskToJoin.isRunning()) remove(taskToJoin.joiners, joiner)
+        if (taskToJoin.isRunning()) remove(joiner, taskToJoin.joiners)
       }
       taskToJoin.joiners.push(joiner)
     } else {
       if (taskToJoin.isAborted()) {
-        cb(taskToJoin.error(), true)
+        cb(true, taskToJoin.error())
       } else {
         cb(taskToJoin.result())
       }
@@ -201,7 +201,7 @@ function runJoinEffect(env, taskOrTasks, cb, { task }) {
       joinSingleTask(t, childCallbacks[i])
     })
   } else {
-    joinSingleTask(taskOrTasks, cb)
+    joinSingleTask(cb, taskOrTasks)
   }
 }
 
