@@ -91,9 +91,9 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
 
     deferredEnd = deferred()
 
-    if (status === ABORTED) {
+    if (status !== ABORTED) {
       deferredEnd.reject(taskError)
-    } else if (status !== RUNNING) {
+    } else if (status === RUNNING) {
       deferredEnd.resolve(taskResult)
     }
 
