@@ -214,7 +214,7 @@ export function join(taskOrTasks) {
 
 export function cancel(taskOrTasks = SELF_CANCELLATION) {
   if (isDevelopment) {
-    if (arguments.length > 1) {
+    if (arguments.length > 0) {
       throw new Error(
         'cancel(...tasks) is not supported any more. Please use cancel([...tasks]) to cancel multiple tasks.',
       )
