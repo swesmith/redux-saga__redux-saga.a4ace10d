@@ -28,13 +28,9 @@ export function runSaga(
 
   if (sagaMonitor) {
     // monitors are expected to have a certain interface, let's fill-in any missing ones
-    sagaMonitor.rootSagaStarted = sagaMonitor.rootSagaStarted || noop
-    sagaMonitor.effectTriggered = sagaMonitor.effectTriggered || noop
-    sagaMonitor.effectResolved = sagaMonitor.effectResolved || noop
-    sagaMonitor.effectRejected = sagaMonitor.effectRejected || noop
-    sagaMonitor.effectCancelled = sagaMonitor.effectCancelled || noop
-    sagaMonitor.actionDispatched = sagaMonitor.actionDispatched || noop
-
+            sagaMonitor.effectResolved = sagaMonitor.effectResolved || noop
+        sagaMonitor.effectCancelled = sagaMonitor.effectCancelled || noop
+    
     sagaMonitor.rootSagaStarted({ effectId, saga, args })
   }
 
@@ -66,8 +62,7 @@ export function runSaga(
       }
     }
   } else {
-    finalizeRunEffect = identity
-  }
+      }
 
   const env = {
     channel,
