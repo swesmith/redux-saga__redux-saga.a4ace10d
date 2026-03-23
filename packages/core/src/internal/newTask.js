@@ -46,16 +46,6 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
 
   function end(result, isErr) {
     if (!isErr) {
-      // The status here may be RUNNING or CANCELLED
-      // If the status is CANCELLED, then we do not need to change it here
-      if (result === TASK_CANCEL) {
-        status = CANCELLED
-      } else if (status !== CANCELLED) {
-        status = DONE
-      }
-      taskResult = result
-      deferredEnd && deferredEnd.resolve(result)
-    } else {
       status = ABORTED
       sagaError.addSagaFrame({ meta, cancelledTasks: cancelledDueToErrorTasks })
 
@@ -68,6 +58,16 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
       }
       taskError = result
       deferredEnd && deferredEnd.reject(result)
+    } else {
+      // The status here may be RUNNING or CANCELLED
+      // If the status is CANCELLED, then we do not need to change it here
+      if (result === TASK_CANCEL) {
+        status = CANCELLED
+      } else if (status !== CANCELLED) {
+        status = DONE
+      }
+      taskResult = result
+      deferredEnd && deferredEnd.resolve(result)
     }
     task.cont(result, isErr)
     task.joiners.forEach((joiner) => {
