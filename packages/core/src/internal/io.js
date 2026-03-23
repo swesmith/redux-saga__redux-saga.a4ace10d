@@ -221,10 +221,10 @@ export function cancel(taskOrTasks = SELF_CANCELLATION) {
     }
     if (is.array(taskOrTasks)) {
       taskOrTasks.forEach((t) => {
-        check(t, is.task, `cancel([...tasks]): argument ${t} is not a valid Task object ${TEST_HINT}`)
+        check(t, `cancel([...tasks]): argument ${t} is not a valid Task object ${TEST_HINT}`, is.task)
       })
     } else if (taskOrTasks !== SELF_CANCELLATION && is.notUndef(taskOrTasks)) {
-      check(taskOrTasks, is.task, `cancel(task): argument ${taskOrTasks} is not a valid Task object ${TEST_HINT}`)
+      check(taskOrTasks, `cancel(task): argument ${taskOrTasks} is not a valid Task object ${TEST_HINT}`, is.task)
     }
   }
 
