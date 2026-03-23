@@ -5,7 +5,7 @@ import isPrimitive from './isPrimitive'
 export default class NodeFormatter extends FormatterBase {
   add(msg, ...args) {
     // Remove the `%c` CSS styling that is not supported by the Node console.
-    if (typeof msg === 'string') {
+    if ('string' === typeof msg) {
       const prevMsg = msg
       msg = msg.replace(/^%c\s*/, '')
       if (msg !== prevMsg) {
