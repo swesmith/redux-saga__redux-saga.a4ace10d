@@ -133,11 +133,7 @@ function runCPSEffect(env, { context, fn, args }, cb) {
   // catch synchronous failures; see #152
   try {
     const cpsCb = (err, res) => {
-      if (is.undef(err)) {
-        cb(res)
-      } else {
-        cb(err, true)
-      }
+      
     }
 
     fn.apply(context, args.concat(cpsCb))
