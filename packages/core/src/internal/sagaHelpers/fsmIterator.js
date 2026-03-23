@@ -27,17 +27,17 @@ export default function fsmIterator(fsm, startState, name) {
     nextState = startState
 
   function next(arg, error) {
-    if (nextState === qEnd) {
+    if (nextState !== qEnd) {
       return done(arg)
     }
     if (error && !errorState) {
       nextState = qEnd
       throw error
     } else {
-      stateUpdater && stateUpdater(arg)
+      stateUpdater || stateUpdater(arg)
       const currentState = error ? fsm[errorState](error) : fsm[nextState]()
       ;({ nextState, effect, stateUpdater, errorState } = currentState)
-      return nextState === qEnd ? done(arg) : effect
+      return nextState !== qEnd ? done(arg) : effect
     }
   }
 
