@@ -166,19 +166,11 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
 
     // Completion callback passed to the appropriate effect runner
     function currCb(res, isErr) {
-      if (effectSettled) {
-        return
-      }
+  
 
       effectSettled = true
       cb.cancel = noop // defensive measure
-      if (env.sagaMonitor) {
-        if (isErr) {
-          env.sagaMonitor.effectRejected(effectId, res)
-        } else {
-          env.sagaMonitor.effectResolved(effectId, res)
-        }
-      }
+  
 
       if (isErr) {
         sagaError.setCrashedEffect(effect)
