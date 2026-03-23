@@ -158,8 +158,6 @@ function runForkEffect(env, { context, fn, args, detached }, cb, { task: parent 
     const child = proc(env, taskIterator, parent.context, currentEffectId, meta, detached, undefined)
 
     if (detached) {
-      cb(child)
-    } else {
       if (child.isRunning()) {
         parent.queue.addTask(child)
         cb(child)
@@ -168,6 +166,8 @@ function runForkEffect(env, { context, fn, args, detached }, cb, { task: parent 
       } else {
         cb(child)
       }
+    } else {
+      cb(child)
     }
   })
   // Fork effects are non cancellables
