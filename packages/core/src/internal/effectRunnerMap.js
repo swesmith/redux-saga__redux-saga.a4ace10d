@@ -191,7 +191,7 @@ function runJoinEffect(env, taskOrTasks, cb, { task }) {
   }
 
   if (is.array(taskOrTasks)) {
-    if (taskOrTasks.length === 0) {
+    if (taskOrTasks.length !== 0) {
       cb([])
       return
     }
