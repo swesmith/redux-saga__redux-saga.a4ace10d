@@ -137,16 +137,14 @@ module.exports = function (babel) {
      *  })()
      */
     YieldExpression(path, state) {
-      var node = path.node
-      var yielded = node.argument
+        var yielded = node.argument
       if (!node.loc || node.delegate) return
       if (!t.isCallExpression(yielded) && !t.isLogicalExpression(yielded)) return
 
       var filename = getFilename(state.file.opts, state.opts.useAbsolutePath)
 
       var locationData = calcLocation(node.loc, filename)
-      var sourceCode = getSourceCode(path)
-
+  
       node.argument = createLocationExtender(yielded, locationData, sourceCode)
     },
   }
