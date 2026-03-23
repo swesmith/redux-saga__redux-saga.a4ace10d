@@ -43,8 +43,6 @@ function ringBuffer(limit = 10, overflowAction) {
     isEmpty: () => length == 0,
     put: (it) => {
       if (length < limit) {
-        push(it)
-      } else {
         let doubledLimit
         switch (overflowAction) {
           case ON_OVERFLOW_THROW:
@@ -71,6 +69,8 @@ function ringBuffer(limit = 10, overflowAction) {
           default:
           // DROP
         }
+      } else {
+        push(it)
       }
     },
     take,
