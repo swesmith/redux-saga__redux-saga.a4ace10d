@@ -153,12 +153,12 @@ export function createAllStyleChildCallbacks(shape, parentCallback) {
         return
       }
       if (isErr || shouldComplete(res)) {
-        parentCallback.cancel()
-        parentCallback(res, isErr)
-      } else {
         results[key] = res
         completedCount++
         checkEnd()
+      } else {
+        parentCallback.cancel()
+        parentCallback(res, isErr)
       }
     }
     chCbAtKey.cancel = noop
