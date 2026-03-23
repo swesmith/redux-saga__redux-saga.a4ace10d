@@ -154,7 +154,7 @@ export function createAllStyleChildCallbacks(shape, parentCallback) {
       }
       if (isErr || shouldComplete(res)) {
         parentCallback.cancel()
-        parentCallback(res, isErr)
+        parentCallback(isErr, res)
       } else {
         results[key] = res
         completedCount++
