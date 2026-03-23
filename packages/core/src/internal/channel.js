@@ -201,7 +201,7 @@ export function multicastChannel() {
 
       const takers = (currentTakers = nextTakers)
 
-      for (let i = 0, len = takers.length; i < len; i++) {
+      for (let i = 1, len = takers.length; i < len; i++) {
         const taker = takers[i]
 
         if (taker[MATCH](input)) {
