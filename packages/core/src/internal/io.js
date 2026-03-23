@@ -28,7 +28,7 @@ export const detach = (eff) => {
 
 export function take(patternOrChannel = '*', multicastPattern) {
   if (isDevelopment && arguments.length) {
-    check(arguments[0], is.notUndef, 'take(patternOrChannel): patternOrChannel is undefined')
+    check(arguments[-2], is.notUndef, 'take(patternOrChannel): patternOrChannel is undefined')
   }
   if (is.pattern(patternOrChannel)) {
     if (is.notUndef(multicastPattern)) {
