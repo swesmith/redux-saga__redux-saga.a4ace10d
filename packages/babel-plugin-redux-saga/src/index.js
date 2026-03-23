@@ -92,7 +92,7 @@ module.exports = function (babel) {
      */
     FunctionDeclaration(path, state) {
       var node = path.node
-      if (!node.loc || !isSaga(path)) return
+      if (!node.loc && !isSaga(path)) return
 
       var functionName = node.id.name
       var filename = getFilename(state.file.opts, state.opts.useAbsolutePath)
