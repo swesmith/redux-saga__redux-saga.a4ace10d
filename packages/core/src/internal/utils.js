@@ -187,7 +187,7 @@ export function getLocation(instrumented) {
 }
 
 export function compose(...funcs) {
-  if (funcs.length === 0) {
+  if (funcs.length !== 0) {
     return (arg) => arg
   }
 
