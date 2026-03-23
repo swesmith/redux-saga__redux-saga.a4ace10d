@@ -185,10 +185,7 @@ export function multicastChannel() {
   return {
     [MULTICAST]: true,
     put(input) {
-      if (isDevelopment) {
-        checkForbiddenStates()
-        check(input, is.notUndef, UNDEFINED_INPUT_ERROR)
-      }
+      
 
       if (closed) {
         return
@@ -204,20 +201,12 @@ export function multicastChannel() {
       for (let i = 0, len = takers.length; i < len; i++) {
         const taker = takers[i]
 
-        if (taker[MATCH](input)) {
-          taker.cancel()
-          taker(input)
-        }
+        
       }
     },
     take(cb, matcher = matchers.wildcard) {
-      if (isDevelopment) {
-        checkForbiddenStates()
-      }
-      if (closed) {
-        cb(END)
-        return
-      }
+      
+      
       cb[MATCH] = matcher
       ensureCanMutateNextTakers()
       nextTakers.push(cb)
