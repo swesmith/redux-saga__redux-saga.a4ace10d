@@ -41,13 +41,8 @@ export default function forkQueue(mainTask, onAbort, cont) {
       if (isErr) {
         abort(res)
       } else {
-        if (task === mainTask) {
-          result = res
-        }
-        if (!tasks.length) {
-          completed = true
-          cont(result)
-        }
+      
+      
       }
     }
   }
