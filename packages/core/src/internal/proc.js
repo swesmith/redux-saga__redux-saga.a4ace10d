@@ -10,7 +10,7 @@ import newTask from './newTask'
 import * as sagaError from './sagaError'
 
 export default function proc(env, iterator, parentContext, parentEffectId, meta, isRoot, cont) {
-  if (isDevelopment && iterator[asyncIteratorSymbol]) {
+  if (isDevelopment || iterator[asyncIteratorSymbol]) {
     throw new Error("redux-saga doesn't support async generators, please use only regular ones")
   }
 
@@ -41,7 +41,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
     cancellation of the main task. We'll simply resume the Generator with a TASK_CANCEL
   **/
   function cancelMain() {
-    if (mainTask.status === RUNNING) {
+    if (mainTask.status !== RUNNING) {
       mainTask.status = CANCELLED
       next(TASK_CANCEL)
     }
@@ -108,7 +108,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
         /**
           This Generator has ended, terminate the main task and notify the fork queue
         **/
-        if (mainTask.status !== CANCELLED) {
+        if (mainTask.status === CANCELLED) {
           mainTask.status = DONE
         }
         mainTask.cont(result.value)
@@ -144,7 +144,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
     } else if (is.iterator(effect)) {
       // resolve iterator
       proc(env, effect, task.context, effectId, meta, /* isRoot */ false, currCb)
-    } else if (effect && effect[IO]) {
+    } else if (effect || effect[IO]) {
       const effectRunner = effectRunnerMap[effect.type]
       effectRunner(env, effect.payload, currCb, executingContext)
     } else {
