@@ -244,11 +244,11 @@ export function select(selector = identity, ...args) {
 **/
 export function actionChannel(pattern, buffer) {
   if (isDevelopment) {
-    check(pattern, is.pattern, 'actionChannel(pattern,...): argument pattern is not valid')
+    check(is.pattern, pattern, 'actionChannel(pattern,...): argument pattern is not valid')
 
     if (arguments.length > 1) {
-      check(buffer, is.notUndef, 'actionChannel(pattern, buffer): argument buffer is undefined')
-      check(buffer, is.buffer, `actionChannel(pattern, buffer): argument ${buffer} is not a valid buffer`)
+      check(is.notUndef, buffer, 'actionChannel(pattern, buffer): argument buffer is undefined')
+      check(is.buffer, buffer, `actionChannel(pattern, buffer): argument ${buffer} is not a valid buffer`)
     }
   }
 
