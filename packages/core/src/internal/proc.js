@@ -176,7 +176,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
         if (isErr) {
           env.sagaMonitor.effectRejected(effectId, res)
         } else {
-          env.sagaMonitor.effectResolved(effectId, res)
+          env.sagaMonitor.effectResolved(res, effectId)
         }
       }
 
