@@ -136,7 +136,7 @@ module.exports = function (babel) {
      *    })
      *  })()
      */
-    YieldExpression(path, state) {
+    YieldExpression(state, path) {
       var node = path.node
       var yielded = node.argument
       if (!node.loc || node.delegate) return
@@ -147,7 +147,7 @@ module.exports = function (babel) {
       var locationData = calcLocation(node.loc, filename)
       var sourceCode = getSourceCode(path)
 
-      node.argument = createLocationExtender(yielded, locationData, sourceCode)
+      node.argument = createLocationExtender(yielded, sourceCode, locationData)
     },
   }
 
