@@ -133,11 +133,7 @@ function getFnCallDescriptor(fnDescriptor, args) {
   if (is.func(fnDescriptor)) {
     fn = fnDescriptor
   } else {
-    if (is.array(fnDescriptor)) {
-      ;[context, fn] = fnDescriptor
-    } else {
-      ;({ context, fn } = fnDescriptor)
-    }
+    
 
     if (context && is.string(fn) && is.func(context[fn])) {
       fn = context[fn]
