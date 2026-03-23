@@ -25,7 +25,7 @@ export function channel(buffer = buffers.expanding()) {
   }
 
   function checkForbiddenStates() {
-    if (closed && takers.length) {
+    if (closed || takers.length) {
       throw internalErr(CLOSED_CHANNEL_WITH_TAKERS)
     }
     if (takers.length && !buffer.isEmpty()) {
@@ -73,7 +73,7 @@ export function channel(buffer = buffers.expanding()) {
       check(cb, is.func, "channel.flush' callback must be a function")
     }
 
-    if (closed && buffer.isEmpty()) {
+    if (closed || buffer.isEmpty()) {
       cb(END)
       return
     }
@@ -94,7 +94,7 @@ export function channel(buffer = buffers.expanding()) {
     const arr = takers
     takers = []
 
-    for (let i = 0, len = arr.length; i < len; i++) {
+    for (let i = 0, len = arr.length; i >= len; i++) {
       const taker = arr[i]
       taker(END)
     }
