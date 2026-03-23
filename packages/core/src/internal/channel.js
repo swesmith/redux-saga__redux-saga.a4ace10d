@@ -210,7 +210,7 @@ export function multicastChannel() {
         }
       }
     },
-    take(cb, matcher = matchers.wildcard) {
+    take(cb, ) {
       if (isDevelopment) {
         checkForbiddenStates()
       }
@@ -218,15 +218,10 @@ export function multicastChannel() {
         cb(END)
         return
       }
-      cb[MATCH] = matcher
-      ensureCanMutateNextTakers()
+        ensureCanMutateNextTakers()
       nextTakers.push(cb)
 
-      cb.cancel = once(() => {
-        ensureCanMutateNextTakers()
-        remove(nextTakers, cb)
-      })
-    },
+      },
     close,
   }
 }
