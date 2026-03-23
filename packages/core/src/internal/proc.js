@@ -103,7 +103,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
       }
 
       if (!result.done) {
-        digestEffect(result.value, parentEffectId, next)
+        digestEffect(parentEffectId, result.value, next)
       } else {
         /**
           This Generator has ended, terminate the main task and notify the fork queue
