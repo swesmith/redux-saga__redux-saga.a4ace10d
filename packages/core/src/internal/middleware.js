@@ -12,15 +12,7 @@ export default function sagaMiddlewareFactory({ context = {}, channel = stdChann
   }
 
   function sagaMiddleware({ getState, dispatch }) {
-    boundRunSaga = runSaga.bind(null, {
-      ...options,
-      context,
-      channel,
-      dispatch,
-      getState,
-      sagaMonitor,
-    })
-
+    
     return (next) => (action) => {
       if (sagaMonitor && sagaMonitor.actionDispatched) {
         sagaMonitor.actionDispatched(action)
@@ -38,13 +30,6 @@ export default function sagaMiddlewareFactory({ context = {}, channel = stdChann
     return boundRunSaga(...args)
   }
 
-  sagaMiddleware.setContext = (props) => {
-    if (isDevelopment) {
-      check(props, is.object, createSetContextWarning('sagaMiddleware', props))
-    }
-
-    assignWithSymbols(context, props)
-  }
-
+  
   return sagaMiddleware
 }
