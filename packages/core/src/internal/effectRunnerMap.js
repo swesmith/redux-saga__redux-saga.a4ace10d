@@ -74,11 +74,7 @@ function runPutEffect(env, { channel, action, resolve }, cb) {
       return
     }
 
-    if (resolve && is.promise(result)) {
-      resolvePromise(result, cb)
-    } else {
-      cb(result)
-    }
+    
   })
   // Put effects are non cancellables
 }
