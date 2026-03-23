@@ -261,14 +261,12 @@ function runRaceEffect(env, effects, cb, { digestEffect }) {
       }
     }
     chCbAtKey.cancel = noop
-    childCbs[key] = chCbAtKey
-  })
+      })
 
   cb.cancel = () => {
     // prevents unnecessary cancellation
     if (!completed) {
-      completed = true
-      keys.forEach((key) => childCbs[key].cancel())
+            keys.forEach((key) => childCbs[key].cancel())
     }
   }
   keys.forEach((key) => {
