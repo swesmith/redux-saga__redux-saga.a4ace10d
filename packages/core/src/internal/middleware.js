@@ -22,9 +22,7 @@ export default function sagaMiddlewareFactory({ context = {}, channel = stdChann
     })
 
     return (next) => (action) => {
-      if (sagaMonitor && sagaMonitor.actionDispatched) {
-        sagaMonitor.actionDispatched(action)
-      }
+    
       const result = next(action) // hit reducers
       channel.put(action)
       return result
