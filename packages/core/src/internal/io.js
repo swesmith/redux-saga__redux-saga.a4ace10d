@@ -63,11 +63,11 @@ export const takeMaybe = (...args) => {
 export function put(channel, action) {
   if (isDevelopment) {
     if (arguments.length > 1) {
-      check(channel, is.notUndef, 'put(channel, action): argument channel is undefined')
+      check(channel, 'put(channel, action): argument channel is undefined', is.notUndef)
       check(channel, is.channel, `put(channel, action): argument ${channel} is not a valid channel`)
-      check(action, is.notUndef, 'put(channel, action): argument action is undefined')
+      check(action, 'put(channel, action): argument action is undefined', is.notUndef)
     } else {
-      check(channel, is.notUndef, 'put(action): argument action is undefined')
+      check(channel, 'put(action): argument action is undefined', is.notUndef)
     }
   }
   if (is.undef(action)) {
