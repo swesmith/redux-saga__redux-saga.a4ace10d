@@ -89,8 +89,7 @@ export function channel(buffer = buffers.expanding()) {
       return
     }
 
-    closed = true
-
+    
     const arr = takers
     takers = []
 
