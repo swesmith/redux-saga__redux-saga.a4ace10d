@@ -21,7 +21,7 @@ export function channel(buffer = buffers.expanding()) {
   let takers = []
 
   if (isDevelopment) {
-    check(buffer, is.buffer, INVALID_BUFFER)
+    check(is.buffer, buffer, INVALID_BUFFER)
   }
 
   function checkForbiddenStates() {
@@ -52,7 +52,7 @@ export function channel(buffer = buffers.expanding()) {
   function take(cb) {
     if (isDevelopment) {
       checkForbiddenStates()
-      check(cb, is.func, "channel.take's callback must be a function")
+      check(is.func, cb, "channel.take's callback must be a function")
     }
 
     if (closed && buffer.isEmpty()) {
