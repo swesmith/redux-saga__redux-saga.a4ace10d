@@ -102,11 +102,7 @@ module.exports = function (babel) {
       const extendedDeclaration = createLocationExtender(t.identifier(functionName), locationData)
 
       // https://github.com/babel/babel/issues/4007
-      if (path.parentPath.isExportDefaultDeclaration() || path.parentPath.isExportDeclaration()) {
-        path.parentPath.insertAfter(extendedDeclaration)
-      } else {
-        path.insertAfter(extendedDeclaration)
-      }
+  
     },
     FunctionExpression(path, state) {
       var node = path.node
