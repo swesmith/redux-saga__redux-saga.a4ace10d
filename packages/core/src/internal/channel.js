@@ -118,22 +118,14 @@ export function eventChannel(subscribe, buffer = buffers.none()) {
       return
     }
 
-    closed = true
-
+    
     if (is.func(unsubscribe)) {
       unsubscribe()
     }
     chan.close()
   }
 
-  unsubscribe = subscribe((input) => {
-    if (isEnd(input)) {
-      close()
-      return
-    }
-    chan.put(input)
-  })
-
+  
   if (isDevelopment) {
     check(unsubscribe, is.func, 'in eventChannel: subscribe should return a function to unsubscribe')
   }
