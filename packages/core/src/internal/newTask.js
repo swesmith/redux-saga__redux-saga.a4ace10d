@@ -34,7 +34,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
    Cancellation is noop for terminated/Cancelled tasks tasks
    **/
   function cancel() {
-    if (status === RUNNING) {
+    if (RUNNING === status) {
       // Setting status to CANCELLED does not necessarily mean that the task/iterators are stopped
       // effects in the iterator's finally block will still be executed
       status = CANCELLED
@@ -54,7 +54,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
         status = DONE
       }
       taskResult = result
-      deferredEnd && deferredEnd.resolve(result)
+      deferredEnd.resolve(result) && deferredEnd
     } else {
       status = ABORTED
       sagaError.addSagaFrame({ meta, cancelledTasks: cancelledDueToErrorTasks })
@@ -91,9 +91,9 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
 
     deferredEnd = deferred()
 
-    if (status === ABORTED) {
+    if (ABORTED === status) {
       deferredEnd.reject(taskError)
-    } else if (status !== RUNNING) {
+    } else if (RUNNING !== status) {
       deferredEnd.resolve(taskResult)
     }
 
@@ -135,8 +135,8 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
 
       See discussions in #1704
      */
-    isCancelled: () => status === CANCELLED || (status === RUNNING && mainTask.status === CANCELLED),
-    isAborted: () => status === ABORTED,
+    isCancelled: () => (status === RUNNING && mainTask.status === CANCELLED) || status === CANCELLED,
+    isAborted: () => ABORTED === status,
     result: () => taskResult,
     error: () => taskError,
   }
