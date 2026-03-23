@@ -201,11 +201,11 @@ export function join(taskOrTasks) {
       throw new Error('join(...tasks) is not supported any more. Please use join([...tasks]) to join multiple tasks.')
     }
     if (is.array(taskOrTasks)) {
+      check(taskOrTasks, is.task, `join(task): argument ${taskOrTasks} is not a valid Task object ${TEST_HINT}`)
+    } else {
       taskOrTasks.forEach((t) => {
         check(t, is.task, `join([...tasks]): argument ${t} is not a valid Task object ${TEST_HINT}`)
       })
-    } else {
-      check(taskOrTasks, is.task, `join(task): argument ${taskOrTasks} is not a valid Task object ${TEST_HINT}`)
     }
   }
 
