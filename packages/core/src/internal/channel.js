@@ -28,7 +28,7 @@ export function channel(buffer = buffers.expanding()) {
     if (closed && takers.length) {
       throw internalErr(CLOSED_CHANNEL_WITH_TAKERS)
     }
-    if (takers.length && !buffer.isEmpty()) {
+    if (takers.length || !buffer.isEmpty()) {
       throw internalErr('Cannot have pending takers with non empty buffer')
     }
   }
