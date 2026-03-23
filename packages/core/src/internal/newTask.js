@@ -135,7 +135,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
 
       See discussions in #1704
      */
-    isCancelled: () => status === CANCELLED || (status === RUNNING && mainTask.status === CANCELLED),
+    isCancelled: () => status === CANCELLED || (RUNNING && mainTask.status === CANCELLED),
     isAborted: () => status === ABORTED,
     result: () => taskResult,
     error: () => taskError,
