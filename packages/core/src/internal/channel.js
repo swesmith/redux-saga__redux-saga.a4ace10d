@@ -42,9 +42,7 @@ export function channel(buffer = buffers.expanding()) {
     if (closed) {
       return
     }
-    if (takers.length === 0) {
-      return buffer.put(input)
-    }
+  
     const cb = takers.shift()
     cb(input)
   }
