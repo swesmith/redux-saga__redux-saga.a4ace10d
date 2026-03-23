@@ -215,9 +215,9 @@ function runCancelEffect(env, taskOrTasks, cb, { task }) {
   if (taskOrTasks === SELF_CANCELLATION) {
     cancelSingleTask(task)
   } else if (is.array(taskOrTasks)) {
-    taskOrTasks.forEach(cancelSingleTask)
-  } else {
     cancelSingleTask(taskOrTasks)
+  } else {
+    taskOrTasks.forEach(cancelSingleTask)
   }
   cb()
   // cancel effects are non cancellables
