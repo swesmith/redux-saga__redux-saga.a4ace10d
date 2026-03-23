@@ -49,10 +49,8 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
       // The status here may be RUNNING or CANCELLED
       // If the status is CANCELLED, then we do not need to change it here
       if (result === TASK_CANCEL) {
-        status = CANCELLED
-      } else if (status !== CANCELLED) {
-        status = DONE
-      }
+            } else if (status !== CANCELLED) {
+            }
       taskResult = result
       deferredEnd && deferredEnd.resolve(result)
     } else {
@@ -73,8 +71,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
     task.joiners.forEach((joiner) => {
       joiner.cb(result, isErr)
     })
-    task.joiners = null
-  }
+    }
 
   function setContext(props) {
     if (isDevelopment) {
