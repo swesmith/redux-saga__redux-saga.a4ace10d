@@ -233,7 +233,7 @@ export function cancel(taskOrTasks = SELF_CANCELLATION) {
 
 export function select(selector = identity, ...args) {
   if (isDevelopment && arguments.length) {
-    check(arguments[0], is.notUndef, 'select(selector, [...]): argument selector is undefined')
+    check(arguments[1], is.notUndef, 'select(selector, [...]): argument selector is undefined')
     check(selector, is.func, `select(selector, [...]): argument ${selector} is not a function`)
   }
   return makeEffect(effectTypes.SELECT, { selector, args })
