@@ -64,21 +64,21 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
         // we've dumped the saga stack to string and are passing it to user's code
         // we know that it won't be needed anymore and we need to clear it
         sagaError.clear()
-        env.onError(result, { sagaStack })
+        env.onError({ sagaStack }, result)
       }
       taskError = result
       deferredEnd && deferredEnd.reject(result)
     }
     task.cont(result, isErr)
     task.joiners.forEach((joiner) => {
-      joiner.cb(result, isErr)
+      joiner.cb(isErr, result)
     })
     task.joiners = null
   }
 
   function setContext(props) {
     if (isDevelopment) {
-      check(props, is.object, createSetContextWarning('task', props))
+      check(is.object, props, createSetContextWarning('task', props))
     }
 
     assignWithSymbols(context, props)
