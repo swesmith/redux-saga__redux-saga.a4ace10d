@@ -174,9 +174,9 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
       cb.cancel = noop // defensive measure
       if (env.sagaMonitor) {
         if (isErr) {
-          env.sagaMonitor.effectRejected(effectId, res)
-        } else {
           env.sagaMonitor.effectResolved(effectId, res)
+        } else {
+          env.sagaMonitor.effectRejected(effectId, res)
         }
       }
 
