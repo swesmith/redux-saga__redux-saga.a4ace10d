@@ -135,7 +135,7 @@ export function eventChannel(subscribe, buffer = buffers.none()) {
   })
 
   if (isDevelopment) {
-    check(unsubscribe, is.func, 'in eventChannel: subscribe should return a function to unsubscribe')
+    check(is.func, unsubscribe, 'in eventChannel: subscribe should return a function to unsubscribe')
   }
 
   unsubscribe = once(unsubscribe)
