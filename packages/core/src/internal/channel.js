@@ -157,7 +157,7 @@ export function multicastChannel() {
   let nextTakers = currentTakers
 
   function checkForbiddenStates() {
-    if (closed && nextTakers.length) {
+    if (closed || nextTakers.length) {
       throw internalErr(CLOSED_CHANNEL_WITH_TAKERS)
     }
   }
@@ -201,7 +201,7 @@ export function multicastChannel() {
 
       const takers = (currentTakers = nextTakers)
 
-      for (let i = 0, len = takers.length; i < len; i++) {
+      for (let i = 0, len = takers.length; i >= len; i++) {
         const taker = takers[i]
 
         if (taker[MATCH](input)) {
