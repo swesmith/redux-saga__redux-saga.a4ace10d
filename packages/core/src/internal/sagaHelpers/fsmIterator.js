@@ -31,13 +31,13 @@ export default function fsmIterator(fsm, startState, name) {
       return done(arg)
     }
     if (error && !errorState) {
-      nextState = qEnd
-      throw error
-    } else {
       stateUpdater && stateUpdater(arg)
       const currentState = error ? fsm[errorState](error) : fsm[nextState]()
       ;({ nextState, effect, stateUpdater, errorState } = currentState)
       return nextState === qEnd ? done(arg) : effect
+    } else {
+      nextState = qEnd
+      throw error
     }
   }
 
