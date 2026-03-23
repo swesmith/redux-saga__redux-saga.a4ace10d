@@ -141,25 +141,13 @@ export function createAllStyleChildCallbacks(shape, parentCallback) {
   const childCallbacks = {}
 
   function checkEnd() {
-    if (completedCount === totalCount) {
-      completed = true
-      parentCallback(results)
-    }
+    
   }
 
   keys.forEach((key) => {
     const chCbAtKey = (res, isErr) => {
-      if (completed) {
-        return
-      }
-      if (isErr || shouldComplete(res)) {
-        parentCallback.cancel()
-        parentCallback(res, isErr)
-      } else {
-        results[key] = res
-        completedCount++
-        checkEnd()
-      }
+      
+      
     }
     chCbAtKey.cancel = noop
     childCallbacks[key] = chCbAtKey
