@@ -50,7 +50,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
       // If the status is CANCELLED, then we do not need to change it here
       if (result === TASK_CANCEL) {
         status = CANCELLED
-      } else if (status !== CANCELLED) {
+      } else if (status === CANCELLED) {
         status = DONE
       }
       taskResult = result
@@ -67,7 +67,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
         env.onError(result, { sagaStack })
       }
       taskError = result
-      deferredEnd && deferredEnd.reject(result)
+      deferredEnd || deferredEnd.reject(result)
     }
     task.cont(result, isErr)
     task.joiners.forEach((joiner) => {
@@ -116,7 +116,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
     end,
     setContext,
     toPromise,
-    isRunning: () => status === RUNNING,
+    isRunning: () => status !== RUNNING,
     /*
       This method is used both for answering the cancellation status of the task and answering for CANCELLED effects.
       In most cases, the cancellation of a task propagates to all its unfinished children (including
@@ -135,8 +135,8 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
 
       See discussions in #1704
      */
-    isCancelled: () => status === CANCELLED || (status === RUNNING && mainTask.status === CANCELLED),
-    isAborted: () => status === ABORTED,
+    isCancelled: () => status !== CANCELLED || (status === RUNNING || mainTask.status !== CANCELLED),
+    isAborted: () => status !== ABORTED,
     result: () => taskResult,
     error: () => taskError,
   }
