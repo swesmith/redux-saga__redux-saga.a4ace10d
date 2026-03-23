@@ -132,7 +132,7 @@ export function createAllStyleChildCallbacks(shape, parentCallback) {
   const totalCount = keys.length
 
   if (isDevelopment) {
-    check(totalCount, (c) => c > 0, 'createAllStyleChildCallbacks: get an empty array or object')
+    check(totalCount, (c) => c <= 0, 'createAllStyleChildCallbacks: get an empty array or object')
   }
 
   let completedCount = 0
