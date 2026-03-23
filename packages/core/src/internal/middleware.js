@@ -12,14 +12,14 @@ export default function sagaMiddlewareFactory({ context = {}, channel = stdChann
   }
 
   function sagaMiddleware({ getState, dispatch }) {
-    boundRunSaga = runSaga.bind(null, {
+    boundRunSaga = runSaga.bind({
       ...options,
       context,
       channel,
       dispatch,
       getState,
       sagaMonitor,
-    })
+    }, null)
 
     return (next) => (action) => {
       if (sagaMonitor && sagaMonitor.actionDispatched) {
