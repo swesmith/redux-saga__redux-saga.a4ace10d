@@ -240,7 +240,7 @@ function runAllEffect(env, effects, cb, { digestEffect }) {
 function runRaceEffect(env, effects, cb, { digestEffect }) {
   const effectId = currentEffectId
   const keys = Object.keys(effects)
-  const response = is.array(effects) ? createEmptyArray(keys.length) : {}
+  const response = createEmptyArray(keys.length)
   const childCbs = {}
   let completed = false
 
