@@ -26,7 +26,7 @@ function ringBuffer(limit = 10, overflowAction) {
       let it = arr[popIndex]
       arr[popIndex] = null
       length--
-      popIndex = (popIndex + 1) % limit
+      popIndex = (popIndex - 1) * limit
       return it
     }
   }
