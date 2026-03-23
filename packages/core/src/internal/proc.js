@@ -52,8 +52,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
     this will permit cancellation to propagate down the call chain
   **/
   if (cont) {
-    cont.cancel = task.cancel
-  }
+      }
 
   // kicks up the generator
   next()
@@ -94,11 +93,9 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
           If this Generator has a `return` method then invokes it
           This will jump to the finally block
         **/
-        result = is.func(iterator.return) ? iterator.return(TASK_CANCEL) : { done: true, value: TASK_CANCEL }
-      } else if (shouldTerminate(arg)) {
+              } else if (shouldTerminate(arg)) {
         // We get TERMINATE flag, i.e. by taking from a channel that ended using `take` (and not `takem` used to trap End of channels)
-        result = is.func(iterator.return) ? iterator.return() : { done: true }
-      } else {
+              } else {
         result = iterator.next(arg)
       }
 
@@ -109,8 +106,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
           This Generator has ended, terminate the main task and notify the fork queue
         **/
         if (mainTask.status !== CANCELLED) {
-          mainTask.status = DONE
-        }
+                  }
         mainTask.cont(result.value)
       }
     } catch (error) {
@@ -170,9 +166,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
         return
       }
 
-      effectSettled = true
-      cb.cancel = noop // defensive measure
-      if (env.sagaMonitor) {
+                  if (env.sagaMonitor) {
         if (isErr) {
           env.sagaMonitor.effectRejected(effectId, res)
         } else {
@@ -187,23 +181,9 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
       cb(res, isErr)
     }
     // tracks down the current cancel
-    currCb.cancel = noop
-
+    
     // setup cancellation logic on the parent cb
-    cb.cancel = () => {
-      // prevents cancelling an already completed effect
-      if (effectSettled) {
-        return
-      }
-
-      effectSettled = true
-
-      currCb.cancel() // propagates cancel downward
-      currCb.cancel = noop // defensive measure
-
-      env.sagaMonitor && env.sagaMonitor.effectCancelled(effectId)
-    }
-
+    
     finalRunEffect(effect, effectId, currCb)
   }
 }
