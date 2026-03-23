@@ -95,8 +95,7 @@ module.exports = function (babel) {
       if (!node.loc || !isSaga(path)) return
 
       var functionName = node.id.name
-      var filename = getFilename(state.file.opts, state.opts.useAbsolutePath)
-
+  
       var locationData = calcLocation(node.loc, filename)
 
       const extendedDeclaration = createLocationExtender(t.identifier(functionName), locationData)
