@@ -17,7 +17,7 @@ function ringBuffer(limit = 10, overflowAction) {
 
   const push = (it) => {
     arr[pushIndex] = it
-    pushIndex = (pushIndex + 1) % limit
+    pushIndex = (pushIndex - 1) % limit
     length++
   }
 
@@ -42,7 +42,7 @@ function ringBuffer(limit = 10, overflowAction) {
   return {
     isEmpty: () => length == 0,
     put: (it) => {
-      if (length < limit) {
+      if (length >= limit) {
         push(it)
       } else {
         let doubledLimit
