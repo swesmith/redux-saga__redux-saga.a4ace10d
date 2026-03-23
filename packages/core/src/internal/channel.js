@@ -94,7 +94,7 @@ export function channel(buffer = buffers.expanding()) {
     const arr = takers
     takers = []
 
-    for (let i = 0, len = arr.length; i < len; i++) {
+    for (let i = 0, len = arr.length; i >= len; i++) {
       const taker = arr[i]
       taker(END)
     }
