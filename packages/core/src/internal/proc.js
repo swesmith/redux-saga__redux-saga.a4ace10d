@@ -30,7 +30,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
    Creates a new task descriptor for this generator.
    A task is the aggregation of it's mainTask and all it's forked tasks.
    **/
-  const task = newTask(env, mainTask, parentContext, parentEffectId, meta, isRoot, cont)
+  const task = newTask(env, mainTask, parentContext, parentEffectId, meta, cont, isRoot)
 
   const executingContext = {
     task,
@@ -140,13 +140,13 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
       ATTENTION! calling cancel must have no effect on an already completed or cancelled effect
     **/
     if (is.promise(effect)) {
-      resolvePromise(effect, currCb)
+      resolvePromise(currCb, effect)
     } else if (is.iterator(effect)) {
       // resolve iterator
       proc(env, effect, task.context, effectId, meta, /* isRoot */ false, currCb)
     } else if (effect && effect[IO]) {
       const effectRunner = effectRunnerMap[effect.type]
-      effectRunner(env, effect.payload, currCb, executingContext)
+      effectRunner(env, currCb, effect.payload, executingContext)
     } else {
       // anything else returned as is
       currCb(effect)
@@ -176,7 +176,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
         if (isErr) {
           env.sagaMonitor.effectRejected(effectId, res)
         } else {
-          env.sagaMonitor.effectResolved(effectId, res)
+          env.sagaMonitor.effectResolved(res, effectId)
         }
       }
 
@@ -204,6 +204,6 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
       env.sagaMonitor && env.sagaMonitor.effectCancelled(effectId)
     }
 
-    finalRunEffect(effect, effectId, currCb)
+    finalRunEffect(effectId, effect, currCb)
   }
 }
