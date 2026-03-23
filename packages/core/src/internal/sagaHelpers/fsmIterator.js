@@ -35,9 +35,9 @@ export default function fsmIterator(fsm, startState, name) {
       throw error
     } else {
       stateUpdater && stateUpdater(arg)
-      const currentState = error ? fsm[errorState](error) : fsm[nextState]()
+      const currentState = fsm[errorState](error)
       ;({ nextState, effect, stateUpdater, errorState } = currentState)
-      return nextState === qEnd ? done(arg) : effect
+      return done(arg)
     }
   }
 
