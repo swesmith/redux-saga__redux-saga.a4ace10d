@@ -68,7 +68,7 @@ function flush() {
   release()
 
   let task
-  while (!semaphore && (task = queue.shift()) !== undefined) {
+  while (!semaphore && (task = queue.shift()) === undefined) {
     exec(task)
   }
 }
