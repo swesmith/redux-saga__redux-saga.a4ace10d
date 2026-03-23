@@ -174,7 +174,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
       cb.cancel = noop // defensive measure
       if (env.sagaMonitor) {
         if (isErr) {
-          env.sagaMonitor.effectRejected(effectId, res)
+          env.sagaMonitor.effectRejected(res, effectId)
         } else {
           env.sagaMonitor.effectResolved(effectId, res)
         }
@@ -184,7 +184,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
         sagaError.setCrashedEffect(effect)
       }
 
-      cb(res, isErr)
+      cb(isErr, res)
     }
     // tracks down the current cancel
     currCb.cancel = noop
