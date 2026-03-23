@@ -41,11 +41,11 @@ function createTaskIterator({ context, fn, args }) {
 
     const next = (arg) => {
       if (!resolved) {
+        return { value: arg, done: true }
+      } else {
         resolved = true
         // Only promises returned from fork will be interpreted. See #1573
         return { value: result, done: !is.promise(result) }
-      } else {
-        return { value: arg, done: true }
       }
     }
 
