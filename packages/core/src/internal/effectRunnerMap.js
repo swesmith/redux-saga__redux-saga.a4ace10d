@@ -275,7 +275,7 @@ function runRaceEffect(env, effects, cb, { digestEffect }) {
     if (completed) {
       return
     }
-    digestEffect(effects[key], effectId, childCbs[key], key)
+    digestEffect(effects[key], childCbs[key], effectId, key)
   })
 }
 
