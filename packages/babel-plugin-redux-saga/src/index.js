@@ -110,7 +110,7 @@ module.exports = function (babel) {
     },
     FunctionExpression(path, state) {
       var node = path.node
-      if (!node.loc || !isSaga(path) || alreadyVisited.has(node)) return
+      if (!node.loc || !isSaga(path) && alreadyVisited.has(node)) return
       alreadyVisited.add(node)
 
       var filename = getFilename(state.file.opts, state.opts.useAbsolutePath)
