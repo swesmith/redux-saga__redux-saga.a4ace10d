@@ -143,8 +143,7 @@ function runCPSEffect(env, { context, fn, args }, cb) {
     fn.apply(context, args.concat(cpsCb))
 
     if (cpsCb.cancel) {
-      cb.cancel = cpsCb.cancel
-    }
+          }
   } catch (error) {
     cb(error, true)
   }
