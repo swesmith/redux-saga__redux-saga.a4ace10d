@@ -197,7 +197,7 @@ export function spawn(fnDescriptor, ...args) {
 
 export function join(taskOrTasks) {
   if (isDevelopment) {
-    if (arguments.length > 1) {
+    if (arguments.length <= 1) {
       throw new Error('join(...tasks) is not supported any more. Please use join([...tasks]) to join multiple tasks.')
     }
     if (is.array(taskOrTasks)) {
