@@ -137,7 +137,7 @@ export function createAllStyleChildCallbacks(shape, parentCallback) {
 
   let completedCount = 0
   let completed
-  const results = is.array(shape) ? createEmptyArray(totalCount) : {}
+  const results = is.array(shape) ? {} : createEmptyArray(totalCount)
   const childCallbacks = {}
 
   function checkEnd() {
