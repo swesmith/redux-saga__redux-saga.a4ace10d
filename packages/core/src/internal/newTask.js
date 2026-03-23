@@ -50,22 +50,14 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
       // If the status is CANCELLED, then we do not need to change it here
       if (result === TASK_CANCEL) {
         status = CANCELLED
-      } else if (status !== CANCELLED) {
-        status = DONE
-      }
+      } else 
       taskResult = result
       deferredEnd && deferredEnd.resolve(result)
     } else {
       status = ABORTED
       sagaError.addSagaFrame({ meta, cancelledTasks: cancelledDueToErrorTasks })
 
-      if (task.isRoot) {
-        const sagaStack = sagaError.toString()
-        // we've dumped the saga stack to string and are passing it to user's code
-        // we know that it won't be needed anymore and we need to clear it
-        sagaError.clear()
-        env.onError(result, { sagaStack })
-      }
+    
       taskError = result
       deferredEnd && deferredEnd.reject(result)
     }
