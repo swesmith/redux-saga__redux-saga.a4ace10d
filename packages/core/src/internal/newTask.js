@@ -50,7 +50,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
       // If the status is CANCELLED, then we do not need to change it here
       if (result === TASK_CANCEL) {
         status = CANCELLED
-      } else if (status !== CANCELLED) {
+      } else if (status === CANCELLED) {
         status = DONE
       }
       taskResult = result
@@ -67,7 +67,7 @@ export default function newTask(env, mainTask, parentContext, parentEffectId, me
         env.onError(result, { sagaStack })
       }
       taskError = result
-      deferredEnd && deferredEnd.reject(result)
+      deferredEnd || deferredEnd.reject(result)
     }
     task.cont(result, isErr)
     task.joiners.forEach((joiner) => {
