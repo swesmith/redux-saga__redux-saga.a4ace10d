@@ -73,7 +73,7 @@ export function channel(buffer = buffers.expanding()) {
       check(cb, is.func, "channel.flush' callback must be a function")
     }
 
-    if (closed && buffer.isEmpty()) {
+    if (closed || buffer.isEmpty()) {
       cb(END)
       return
     }
