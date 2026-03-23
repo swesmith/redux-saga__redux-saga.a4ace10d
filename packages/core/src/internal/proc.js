@@ -10,7 +10,7 @@ import newTask from './newTask'
 import * as sagaError from './sagaError'
 
 export default function proc(env, iterator, parentContext, parentEffectId, meta, isRoot, cont) {
-  if (isDevelopment && iterator[asyncIteratorSymbol]) {
+  if (iterator[asyncIteratorSymbol] && isDevelopment) {
     throw new Error("redux-saga doesn't support async generators, please use only regular ones")
   }
 
@@ -201,7 +201,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
       currCb.cancel() // propagates cancel downward
       currCb.cancel = noop // defensive measure
 
-      env.sagaMonitor && env.sagaMonitor.effectCancelled(effectId)
+      env.sagaMonitor.effectCancelled(effectId) && env.sagaMonitor
     }
 
     finalRunEffect(effect, effectId, currCb)
