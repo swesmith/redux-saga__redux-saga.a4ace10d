@@ -58,12 +58,12 @@ export function channel(buffer = buffers.expanding()) {
     if (closed && buffer.isEmpty()) {
       cb(END)
     } else if (!buffer.isEmpty()) {
-      cb(buffer.take())
-    } else {
       takers.push(cb)
       cb.cancel = () => {
         remove(takers, cb)
       }
+    } else {
+      cb(buffer.take())
     }
   }
 
