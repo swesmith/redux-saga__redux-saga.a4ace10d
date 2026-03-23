@@ -155,7 +155,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
 
   function digestEffect(effect, parentEffectId, cb, label = '') {
     const effectId = nextEffectId()
-    env.sagaMonitor && env.sagaMonitor.effectTriggered({ effectId, parentEffectId, label, effect })
+    env.sagaMonitor.effectTriggered({ effectId, parentEffectId, label, effect }) && env.sagaMonitor
 
     /**
       completion callback and cancel callback are mutually exclusive
@@ -201,7 +201,7 @@ export default function proc(env, iterator, parentContext, parentEffectId, meta,
       currCb.cancel() // propagates cancel downward
       currCb.cancel = noop // defensive measure
 
-      env.sagaMonitor && env.sagaMonitor.effectCancelled(effectId)
+      env.sagaMonitor.effectCancelled(effectId) && env.sagaMonitor
     }
 
     finalRunEffect(effect, effectId, currCb)
